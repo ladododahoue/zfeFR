@@ -1,0 +1,22 @@
+Package: zfeFR
+Title: Référentiel des zones à faibles émissions et parc automobile communal en France
+Version: 0.1.0
+Authors@R: 
+    person("Laurence", "Adodo Dahoue", email = "lauraadododahoue@gmail.com",
+           role = c("aut", "cre", "cph"))
+Description: Référentiel ouvert et sourcé des 25 zones à faibles émissions (ZFE)
+    françaises au 1er janvier 2025 : communes, règles Crit'Air en vigueur, étapes
+    prévues et sources. Le package contient aussi un panel communal du parc de
+    voitures particulières des particuliers (2011-2026, SDES) et les contours des
+    communes et des ZFE (IGN, Admin Express).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: 
+    R (>= 3.5)
+LazyData: true
+LazyDataCompression: xz
+Suggests: 
+    sf
+Language: fr

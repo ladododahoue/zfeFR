@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Si vous utilisez ce package, merci de le citer comme ci-dessous."
+title: "zfeFR : référentiel des zones à faibles émissions et parc automobile communal en France"
+type: software
+authors:
+  - family-names: "Adodo Dahoue"
+    given-names: "Laurence"
+version: 0.1.0
+date-released: 2026-12-01
+license:
+  - MIT
+  - etalab-2.0
+repository-code: "https://github.com/PSEUDO_GITHUB/zfeFR"
+abstract: >-
+  Référentiel ouvert et sourcé des 25 zones à faibles émissions (ZFE) françaises
+  au 1er janvier 2025 (communes, règles Crit'Air en vigueur, étapes prévues,
+  sources), panel communal du parc de voitures particulières des particuliers
+  (2011-2026, SDES) et contours des communes et des ZFE (IGN, Admin Express).
+  Code sous licence MIT ; données Licence Ouverte 2.0 (Etalab).
+keywords:
+  - zones à faibles émissions
+  - ZFE
+  - low-emission zones
+  - Crit'Air
+  - parc automobile
+  - France
+  - R
