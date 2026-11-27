@@ -12,15 +12,15 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 **Référentiel ouvert et sourcé des zones à faibles émissions (ZFE)
 françaises, et parc automobile communal 2011-2026.**
 
-> **In English.** `zfeFR` is an R data package providing an open, fully
+> **In English:** `zfeFR` is an R data package providing an open, fully
 > sourced reference dataset of France’s 25 low-emission zones (ZFE) as
 > of 1 January 2025: member municipalities, Crit’Air rules in force for
 > private cars, planned phases and sources. It also includes a
-> municipality-level panel of cars owned by private households
+> municipality-level panel of cars owned by private individuals
 > (2011-2026, from the French Ministry for the Ecological Transition,
 > SDES) and the boundaries of municipalities and zones (IGN).
 > Documentation is in French. Install with
-> `remotes::install_github("PSEUDO_GITHUB/zfeFR")`.
+> `remotes::install_github("ladododahoue/zfeFR")`.
 
 ## Pourquoi ce package
 
@@ -41,7 +41,7 @@ des données économiques et statistiques sont diffusées **par commune**.
 
 ``` r
 # install.packages("remotes")
-remotes::install_github("PSEUDO_GITHUB/zfeFR")
+remotes::install_github("ladododahoue/zfeFR")
 ```
 
 Le package `sf` est nécessaire pour utiliser les contours.
@@ -95,6 +95,13 @@ d’aide des jeux de données.
 
 ## Exemples
 
+Le package lui-même n’a besoin d’aucun autre package. Les exemples
+ci-dessous utilisent en plus `dplyr`, `ggplot2`, `sf` et `knitr` :
+
+``` r
+install.packages(c("dplyr", "ggplot2", "sf", "knitr"))
+```
+
 ``` r
 library(zfeFR)
 library(dplyr)
@@ -125,7 +132,7 @@ ggplot(evolution, aes(annee, part, colour = groupe)) +
   labs(x = "Année (parc au 1er janvier)",
        y = "Part pondérée des Crit'Air 3, 4, 5 et non classées",
        colour = NULL,
-       caption = paste0("Note : voitures des particuliers ; communes hors ZFE ayant au moins ",
+       caption = paste0("Note : voitures des particuliers ; communes hors ZFE ayant au moins\n",
                         "1 000 voitures en 2011. 2026 en partie estimée.\n",
                         "Source : SDES ; zfeFR.")) +
   theme_minimal(base_size = 12) +
@@ -135,7 +142,7 @@ ggplot(evolution, aes(annee, part, colour = groupe)) +
 
 <img src="man/figures/README-figure-1-1.png" alt="" width="100%" />
 
-### 2. Une carte : les communes de la ZFE de Strasbourg
+### 2. La ZFE de Strasbourg, commune par commune
 
 ``` r
 carte <- zfe_communes_sf |>
@@ -147,8 +154,10 @@ carte <- zfe_communes_sf |>
 
 ggplot(carte) +
   geom_sf(aes(fill = 100 * part_vieilles), colour = "white", linewidth = 0.3) +
+  geom_sf_text(data = filter(carte, nom_commune == "Strasbourg"),
+               aes(label = nom_commune), size = 3.5, fontface = "bold") +
   scale_fill_distiller(palette = "YlOrRd", direction = 1,
-                       name = "Part des Crit'Air\n3, 4, 5 et non\nclassées (%)") +
+                       name = "Crit'Air 3 à 5\net non classées\n(% des voitures)") +
   labs(caption = paste0("Note : voitures des particuliers, en 2025.\n",
                         "Source : SDES ; IGN, Admin Express ; zfeFR.")) +
   theme_void() +
@@ -157,19 +166,23 @@ ggplot(carte) +
 
 <img src="man/figures/README-carte-strasbourg-1.png" alt="" width="100%" />
 
+En 2025, la part la plus forte est à Strasbourg (25 %) et la plus faible
+à Hangenbieten (14 %).
+
 ### 3. Les règles et les étapes prévues d’une ZFE
 
 ``` r
 zfe_calendrier |>
   filter(zfe_id == "STRASBOURG") |>
   select(etape, critair_seuil, statut, date_debut, commentaire) |>
+  mutate(commentaire = ifelse(is.na(commentaire), "", commentaire)) |>
   knitr::kable()
 ```
 
 | etape | critair_seuil | statut | date_debut | commentaire |
 |:---|:---|:---|:---|:---|
-| actuel | 4 | TOUS | 2024-01-01 | NA |
-| prevu | 3 | TOUS | 2027-01-01 | NA |
+| actuel | 4 | TOUS | 2024-01-01 |  |
+| prevu | 3 | TOUS | 2027-01-01 |  |
 | prevu | 2 | TOUS | 2028-01-01 | seulement pour Strasbourg, Schiltigheim, Ostwald et Holtzheim |
 
 ## Sources et licences
@@ -204,13 +217,15 @@ citer les sources.
 Les scripts qui fabriquent les données, ainsi que le fichier de saisie
 du référentiel, se trouvent dans le dossier [`data-raw/`](data-raw/).
 
-## Citer ce package
+## Citation
 
-``` r
-citation("zfeFR")
-```
+Adodo Dahoue, L. (2026). *zfeFR : référentiel des zones à faibles
+émissions et parc automobile communal en France*. Package R, version
+0.1.0. <https://github.com/ladododahoue/zfeFR>
+
+Dans R : `citation("zfeFR")`.
 
 ## Autrice
 
 Laurence Adodo Dahoue. Les remarques et corrections sont les bienvenues,
-via les [issues GitHub](https://github.com/PSEUDO_GITHUB/zfeFR/issues).
+via les [issues GitHub](https://github.com/ladododahoue/zfeFR/issues).
