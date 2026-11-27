@@ -20,5 +20,5 @@ LazyDataCompression: xz
 Suggests: 
     sf
 Language: fr
-URL: https://github.com/Laurence-code-maker/zfeFR
+URL: https://github.com/Laurence-code-maker/zfeFR, https://ladododahoue.github.io/zfeFR/
 BugReports: https://github.com/Laurence-code-maker/zfeFR/issues
