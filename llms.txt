@@ -1,32 +1,64 @@
 # zfeFR
 
-**Référentiel ouvert et sourcé des zones à faibles émissions (ZFE)
-françaises, et parc automobile communal 2011-2026.**
+Référentiel ouvert et sourcé des zones à faibles émissions (ZFE)
+françaises, et parc automobile communal 2011-2026.
 
-> **In English:** `zfeFR` is an R data package providing an open, fully
+> In English: `zfeFR` is an R data package providing an open, fully
 > sourced reference dataset of France’s 25 low-emission zones (ZFE) as
 > of 1 January 2025: member municipalities, Crit’Air rules in force for
 > private cars, planned phases and sources. It also includes a
 > municipality-level panel of cars owned by private individuals
 > (2011-2026, from the French Ministry for the Ecological Transition,
-> SDES) and the boundaries of municipalities and zones (IGN).
-> Documentation is in French. Install with
-> `remotes::install_github("ladododahoue/zfeFR")`.
+> SDES) and the boundaries of municipalities and zones (IGN). Install
+> with `remotes::install_github("ladododahoue/zfeFR")`.
 
 ## Pourquoi ce package
 
-Les zones à faibles émissions interdisent progressivement les véhicules
-les plus polluants dans les grandes agglomérations. Leurs règles sont
-dispersées dans des arrêtés et des sites de collectivités, et la plupart
-des données économiques et statistiques sont diffusées **par commune**.
-`zfeFR` rassemble, sous une forme simple et prête à l’analyse :
+Ce package est né d’un constat fait en travaillant sur les zones à
+faibles émissions, et plus particulièrement sur les questions de justice
+sociale qu’elles soulèvent.
 
-- la **liste des communes** de chaque ZFE ;
-- les **règles en vigueur** pour les voitures et les **étapes
-  annoncées**, avec une **source** pour chaque information ;
-- un **panel** du parc de voitures des particuliers, par commune et par
-  année ;
-- les **contours** des communes et des ZFE, pour faire des cartes.
+Les ZFE interdisent progressivement les voitures les plus anciennes dans
+les métropoles et les grandes agglomérations. Pourtant, rassembler les
+données pour les étudier prend beaucoup de temps. Les règles sont
+dispersées dans des arrêtés et sur les sites des collectivités. Chaque
+métropole, agglomération ou communauté urbaine publie sa propre page sur
+sa ZFE, avec plus ou moins d’informations et dans sa propre
+présentation. Les données économiques et statistiques, de leur côté,
+sont le plus souvent diffusées par commune. Pour chaque étude, il faut
+donc refaire le même travail, c’est-à-dire retrouver les communes de
+chaque ZFE, leurs règles et leurs dates, puis les relier aux données
+communales.
+
+Il existe une Base nationale consolidée des ZFE, publiée sur
+transport.data.gouv.fr. Elle décrit les périmètres et les règles sous
+forme géographique, et elle est précieuse pour cartographier les zones.
+`zfeFR` la complète avec une autre approche. Il propose une table simple
+entre communes et ZFE, une source pour chaque information et une série
+du parc automobile dans le temps, prêtes pour une analyse statistique
+commune par commune.
+
+Pour les 25 ZFE, `zfeFR` rassemble ainsi, sous une forme simple et prête
+à l’analyse :
+
+- la liste des communes de chaque ZFE et leur date d’entrée ;
+- les règles en vigueur pour les voitures et les étapes annoncées, avec
+  une source pour chaque information ;
+- un panel du parc de voitures des particuliers, par commune et par
+  année, de 2011 à 2026 ;
+- les contours des communes et des ZFE, qui servent à faire des cartes
+  mais aussi à croiser les ZFE avec d’autres données géographiques comme
+  la population, les revenus ou les communes voisines.
+
+L’objectif est de faire gagner du temps aux chercheurs, aux étudiants,
+aux collectivités et à toute personne qui s’intéresse aux ZFE. Au lieu
+de reconstituer ces informations, ils peuvent partir d’une base
+vérifiée, documentée et sourcée.
+
+Les données seront mises à jour au fil des versions, avec les nouvelles
+communes et les nouvelles étapes, les nouvelles années du parc
+automobile et, à terme, la part réelle de chaque commune couverte par sa
+ZFE.
 
 ## Installation
 
@@ -57,32 +89,32 @@ Les limites communes à tous les jeux sont réunies dans
 
 ## À savoir avant d’utiliser les données
 
-- **Une photographie au 1er janvier 2025.** Les communes et les règles
-  sont celles en vigueur à cette date ; l’historique des seuils n’est
-  pas enregistré.
-- **Les voitures seulement.** Les règles propres aux utilitaires et aux
+- Une photographie au 1er janvier 2025. Les communes et les règles sont
+  celles en vigueur à cette date ; l’historique des seuils n’est pas
+  enregistré.
+- Les voitures seulement. Les règles propres aux utilitaires et aux
   poids lourds ne sont pas enregistrées.
-- **Les dates d’entrée** (`date_entree`) sont celles de la liste du
+- Les dates d’entrée (`date_entree`) sont celles de la liste du
   ministère : la première restriction de la ZFE, quel que soit le type
   de véhicule. Ce n’est pas forcément la date de la première
   interdiction pour les voitures (non vérifié ZFE par ZFE).
-- **Les communes couvertes en partie** par une ZFE (par exemple Bron,
+- Les communes couvertes en partie par une ZFE (par exemple Bron,
   Vénissieux, Colomiers, Tournefeuille, Tinqueux) sont traitées comme si
   elles y étaient tout entières.
-- **Le parc** est celui des voitures en circulation, rattachées à la
-  commune de leur propriétaire : les voitures qui viennent d’ailleurs
+- Le parc est celui des voitures en circulation, rattachées à la commune
+  de leur propriétaire : les voitures qui viennent d’ailleurs
   (navetteurs) ne sont pas comptées. Seules les voitures des
-  **particuliers** sont retenues. Les données de **2026** sont en partie
+  particuliers sont retenues. Les données de 2026 sont en partie
   estimées par le SDES.
-- **Paris, Lyon et Marseille** ont une seule ligne chacune, sous le code
-  de la ville (75056, 69123, 13055). Les arrondissements n’ont pas de
-  ligne à part : ils sont tous inclus dans la ligne de la ville.
-- **Les étapes prévues** peuvent être reportées. Le contexte juridique a
+- Paris, Lyon et Marseille ont une seule ligne chacune, sous le code de
+  la ville (75056, 69123, 13055). Les arrondissements n’ont pas de ligne
+  à part : ils sont tous inclus dans la ligne de la ville.
+- Les étapes prévues peuvent être reportées. Le contexte juridique a
   aussi évolué : la suppression des ZFE, prévue par la loi de
   simplification de la vie économique, a été censurée par le Conseil
   constitutionnel le 21 mai 2026 (décision n° 2026-903 DC).
-- **Une saisie manuelle**, vérifiée par script, mais pas encore comparée
-  à la Base nationale consolidée des ZFE.
+- Une saisie manuelle, vérifiée par script, mais pas encore comparée à
+  la Base nationale consolidée des ZFE.
 
 Le détail de chaque point se trouve dans
 [`?zfeFR`](https://ladododahoue.github.io/zfeFR/reference/zfeFR-package.md)
@@ -187,17 +219,17 @@ zfe_calendrier |>
 
 ## Sources et licences
 
-- **Parc automobile** : SDES (ministère de la Transition écologique),
+- Parc automobile : SDES (ministère de la Transition écologique),
   données communales du parc de véhicules routiers, sur
   [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/parc-de-vehicules-routiers/),
   sous Licence Ouverte 2.0.
-- **Contours** : IGN, Admin Express, sous Licence Ouverte 2.0.
-- **Communes et règles des ZFE** : liste du ministère et arrêtés ou
-  sites officiels des collectivités, recensés dans `zfe_sources`.
+- Contours : IGN, Admin Express, sous Licence Ouverte 2.0.
+- Communes et règles des ZFE : liste du ministère et arrêtés ou sites
+  officiels des collectivités, recensés dans `zfe_sources`.
 
-**Licences du package** : le code est sous licence **MIT** ; les données
-sont diffusées sous **Licence Ouverte 2.0 (Etalab)**, avec obligation de
-citer les sources.
+Licences du package : le code est sous licence MIT ; les données sont
+diffusées sous Licence Ouverte 2.0 (Etalab), avec obligation de citer
+les sources.
 
 ## Travaux et données liés
 
