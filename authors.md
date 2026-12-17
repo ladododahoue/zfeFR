@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/Laurence-code-maker/zfeFR/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/Laurence-code-maker/zfeFR/blob/v0.1.0/inst/CITATION)
 
 Adodo Dahoue, L. (2026). zfeFR : référentiel des zones à faibles
 émissions et parc automobile communal en France. Package R, version
