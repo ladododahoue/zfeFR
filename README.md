@@ -7,6 +7,7 @@
 
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25379519.svg)](https://doi.org/10.5281/zenodo.25379519)
 <!-- badges: end -->
 
 Référentiel ouvert et sourcé des zones à faibles émissions (ZFE)
@@ -253,7 +254,7 @@ du référentiel, se trouvent dans le dossier [`data-raw/`](data-raw/).
 
 Adodo Dahoue, L. (2026). *zfeFR : référentiel des zones à faibles
 émissions et parc automobile communal en France*. Package R, version
-0.1.0. <https://github.com/ladododahoue/zfeFR>
+0.1.0. <https://doi.org/10.5281/zenodo.25379519>
 
 Dans R : `citation("zfeFR")`.
 
