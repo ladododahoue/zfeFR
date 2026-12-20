@@ -254,7 +254,7 @@ du référentiel, se trouvent dans le dossier
 
 Adodo Dahoue, L. (2026). *zfeFR : référentiel des zones à faibles
 émissions et parc automobile communal en France*. Package R, version
-0.1.0. <https://github.com/ladododahoue/zfeFR>
+0.1.0. <https://doi.org/10.5281/zenodo.25379519>
 
 Dans R : `citation("zfeFR")`.
 
